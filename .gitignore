@@ -1,0 +1,9 @@
+# 教育部原始下載檔與打包成品可重新取得或產生，不放進版本庫
+source/
+dist/
+tools/.cache/
+__pycache__/
+.claude/
+/網站設計腳本.md
+Thumbs.db
+.DS_Store

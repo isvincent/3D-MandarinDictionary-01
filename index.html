@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>字裡行間｜智慧國語辭典</title>
+<meta name="description" content="以教育部四部國語辭典公眾授權資料製作的查詢與閱讀工具">
+<meta name="theme-color" content="#143F33">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="字裡行間">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="home">
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="top">
+  <a class="brand" href="#/" aria-label="字裡行間，回首頁"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="72" fill="#B8392B"/><path d="M256 150c-44-34-98-40-160-34v264c62-6 116 0 160 34c44-34 98-40 160-34V116c-62-6-116 0-160 34ZM256 150v264" fill="none" stroke="#fff" stroke-width="26" stroke-linejoin="round"/></svg><span>字裡行間</span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">選單</button>
+  <nav id="nav" aria-label="主要功能">
+    <a href="#/" data-nav="home">辭典查詢</a><a href="#/read" data-nav="read">文章查詞</a><a href="#/books" data-nav="books">書證索引</a><a href="#/radicals" data-nav="radicals">部首索引</a><a href="#/rhyme" data-nav="rhyme">押韻找詞</a><a href="#/list" data-nav="list">詞表製作</a><a href="#/my" data-nav="my">我的詞本</a><a href="#/settings" data-nav="settings">設定</a>
+  </nav>
+</header>
+<section class="hero" aria-label="搜尋">
+  <img class="scene" src="images/landscape.svg" alt="">
+  <h1>字裡行間</h1>
+  <form id="search" role="search" autocomplete="off">
+    <div class="bar">
+      <label class="sr" for="mode">搜尋方式</label>
+      <select id="mode">
+        <option value="smart">智慧搜尋</option>
+        <optgroup label="詞目"><option value="exact">完整詞目</option><option value="contains">包含字詞</option><option value="starts">開頭符合</option><option value="ends">結尾符合</option></optgroup>
+        <optgroup label="音讀"><option value="zhuyin">注音</option><option value="pinyin">漢語拼音</option></optgroup>
+        <optgroup label="內文"><option value="def">釋義全文</option><option value="syn">相似詞</option><option value="ant">相反詞</option></optgroup>
+      </select>
+      <label class="sr" for="q">查詢字詞</label>
+      <input id="q" type="search" enterkeyhint="search" placeholder="輸入字詞、注音或拼音" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list">
+      <button type="button" class="kbd" data-act="kbd" aria-expanded="false" aria-controls="keys" aria-label="注音鍵盤">ㄅㄆ</button>
+      <button type="submit" class="go">查詢</button>
+      <ul id="sug" role="listbox" hidden></ul>
+    </div>
+    <div id="keys" hidden></div>
+    <div class="under"><button type="button" class="link" data-act="adv" aria-expanded="false" aria-controls="adv">進階條件</button><button type="button" class="link" data-act="tips" aria-expanded="false" aria-controls="tips">搜尋技巧</button></div>
+    <div id="adv" hidden>
+      <label>字數 <span class="pair"><input id="f-min" type="number" min="1" max="60" inputmode="numeric" aria-label="最少字數"> 至 <input id="f-max" type="number" min="1" max="60" inputmode="numeric" aria-label="最多字數"></span></label>
+      <label>收錄於 <select id="f-dict"><option value="">任一辭典</option><option value="r">重編國語辭典修訂本</option><option value="c">國語辭典簡編本</option><option value="m">國語小字典</option><option value="i">成語典</option></select></label>
+      <label>部首 <input id="f-rad" maxlength="2" size="3"></label>
+      <label>總筆畫 <input id="f-strokes" type="number" min="1" max="64" inputmode="numeric"></label>
+      <label>聲調或平仄 <input id="f-tone" placeholder="平平仄仄、1234" size="12"></label>
+      <button type="button" class="link" data-act="clearadv">清除條件</button>
+    </div>
+    <div id="tips" hidden></div>
+  </form>
+</section>
+<main id="main" tabindex="-1"><p class="wait">正在打開辭典…</p></main>
+<footer><p>辭典內容：中華民國教育部（Ministry of Education, R.O.C.），依<a href="https://creativecommons.org/licenses/by-nd/3.0/tw/legalcode" target="_blank" rel="noopener">創用 CC 姓名標示－禁止改作 3.0 臺灣</a>授權使用。<a href="#/settings">版本與使用說明</a></p><p>本站為獨立製作的查詢工具，並非教育部官方網站。</p></footer>
+<button id="pick" type="button" hidden></button>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
