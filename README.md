@@ -2,6 +2,8 @@
 
 以教育部四部國語辭典的公眾授權資料製作的查詢與閱讀工具。共 164,104 個詞目，可安裝成 App，也可離線使用。純 HTML、CSS 與 JavaScript，不需要伺服器程式或資料庫。
 
+**線上使用：<https://isvincent.github.io/3D-MandarinDictionary-01/>**
+
 ![電腦版首頁](docs/images/desktop.png)
 
 | 書證索引 | 手機版 |
